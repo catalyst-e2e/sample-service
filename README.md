@@ -172,6 +172,10 @@ Open an issue in this repository.
 
 Report bugs in the sample service on the [repository's issue tracker](https://github.com/catalyst-e2e/sample-service/issues).
 
+## Reporting a problem
+
+If you find a problem with the service, [open an issue in this repository](https://github.com/catalyst-e2e/sample-service/issues). Say what you ran, what you expected, and what happened instead.
+
 ## License
 
 No license file yet.
