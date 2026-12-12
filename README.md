@@ -38,6 +38,7 @@ The catalyst-e2e organization maintains this service. For project questions, [op
 - [Security](#security)
 - [Code of conduct](#code-of-conduct)
 - [Versioning](#versioning)
+- [Removing the service](#removing-the-service)
 - [Maintainers](#maintainers)
 - [Roadmap](#roadmap)
 - [Deployment](#deployment)
@@ -227,6 +228,26 @@ This service follows semantic versioning.
 ## Upgrading
 
 Pull the latest `main` into your clone. The service has no packages to install, so restart it with Ctrl+C and `bun run start`.
+
+## Removing the service
+
+To remove the service from your machine, stop it and then delete your clone.
+
+Press Ctrl+C in the terminal where you ran `bun run start`. If that terminal is closed, find the process listening on the port. Use your `PORT` value in place of `3000` if you set one.
+
+```sh
+lsof -nP -iTCP:3000 -sTCP:LISTEN
+```
+
+Stop that process with `kill` and the number from the `PID` column, for example `kill 12345`.
+
+Deleting the clone also deletes any uncommitted changes and unpushed commits in it. Commit and push anything you want to keep first. Then leave the repository root and delete the directory. If the clone kept its default name, run this from the directory that holds it:
+
+```sh
+rm -rf sample-service
+```
+
+The service installs no packages, has no database and writes no files, so deleting the clone removes all of it. Bun stays installed, because you installed it separately.
 
 ## Maintainers
 
